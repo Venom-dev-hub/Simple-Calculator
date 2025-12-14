@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    
+    <!-- Social Meta Tags -->
+    <meta property="og:title" content="Calculator">
+    <meta property="og:description" content="A sleek, modern calculator with standard arithmetic operations. Clean interface, smooth interactions, and mobile-optimized design.">
+    <meta property="og:url" content="https://www.onspace.ai">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="OnSpace.AI">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630.png?text=Calculator+App">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Calculator">
+    <meta name="twitter:description" content="A sleek, modern calculator with standard arithmetic operations. Clean interface, smooth interactions, and mobile-optimized design.">
+    <meta name="twitter:image" content="https://via.placeholder.com/1200x630.png?text=Calculator+App">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        @keyframes press {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+        
+        .btn-press {
+            animation: press 0.2s ease-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-blue-950 via-blue-900 to-slate-900 flex items-center justify-center p-4">
+    
+    <!-- Calculator Container -->
+    <div class="w-full max-w-sm">
+        <!-- Calculator Card -->
+        <div class="bg-gray-900 rounded-3xl shadow-2xl p-6 border border-gray-800">
+            
+            <!-- Display -->
+            <div class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-6 mb-6 border border-gray-700 shadow-inner">
+                <div class="text-right">
+                    <div id="previousOperand" class="text-blue-400 text-sm h-6 opacity-70 overflow-hidden text-ellipsis whitespace-nowrap"></div>
+                    <div id="currentOperand" class="text-white text-4xl md:text-5xl font-light mt-2 h-12 md:h-14 overflow-hidden text-ellipsis whitespace-nowrap">0</div>
+                </div>
+            </div>
+            
+            <!-- Buttons Grid -->
+            <div class="grid grid-cols-4 gap-3">
+                <!-- Row 1 -->
+                <button onclick="calculator.clear()" class="btn bg-gradient-to-br from-red-500 to-red-600 hover:from-red-600 hover:to-red-700 text-white font-semibold rounded-xl h-16 md:h-18 text-lg transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">AC</button>
+                <button onclick="calculator.delete()" class="btn bg-gradient-to-br from-gray-600 to-gray-700 hover:from-gray-700 hover:to-gray-800 text-white font-semibold rounded-xl h-16 md:h-18 text-lg transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">DEL</button>
+                <button onclick="calculator.chooseOperation('%')" class="btn bg-gradient-to-br from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold rounded-xl h-16 md:h-18 text-lg transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">%</button>
+                <button onclick="calculator.chooseOperation('÷')" class="btn bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold rounded-xl h-16 md:h-18 text-2xl transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">÷</button>
+                
+                <!-- Row 2 -->
+                <button onclick="calculator.appendNumber('7')" class="btn bg-gradient-to-br from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-white font-semibold rounded-xl h-16 md:h-18 text-2xl transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">7</button>
+                <button onclick="calculator.appendNumber('8')" class="btn bg-gradient-to-br from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-white font-semibold rounded-xl h-16 md:h-18 text-2xl transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">8</button>
+                <button onclick="calculator.appendNumber('9')" class="btn bg-gradient-to-br from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-white font-semibold rounded-xl h-16 md:h-18 text-2xl transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">9</button>
+                <button onclick="calculator.chooseOperation('×')" class="btn bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold rounded-xl h-16 md:h-18 text-2xl transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">×</button>
+                
+                <!-- Row 3 -->
+                <button onclick="calculator.appendNumber('4')" class="btn bg-gradient-to-br from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-white font-semibold rounded-xl h-16 md:h-18 text-2xl transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">4</button>
+                <button onclick="calculator.appendNumber('5')" class="btn bg-gradient-to-br from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-white font-semibold rounded-xl h-16 md:h-18 text-2xl transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">5</button>
+                <button onclick="calculator.appendNumber('6')" class="btn bg-gradient-to-br from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-white font-semibold rounded-xl h-16 md:h-18 text-2xl transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">6</button>
+                <button onclick="calculator.chooseOperation('-')" class="btn bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold rounded-xl h-16 md:h-18 text-2xl transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">−</button>
+                
+                <!-- Row 4 -->
+                <button onclick="calculator.appendNumber('1')" class="btn bg-gradient-to-br from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-white font-semibold rounded-xl h-16 md:h-18 text-2xl transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">1</button>
+                <button onclick="calculator.appendNumber('2')" class="btn bg-gradient-to-br from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-white font-semibold rounded-xl h-16 md:h-18 text-2xl transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">2</button>
+                <button onclick="calculator.appendNumber('3')" class="btn bg-gradient-to-br from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-white font-semibold rounded-xl h-16 md:h-18 text-2xl transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">3</button>
+                <button onclick="calculator.chooseOperation('+')" class="btn bg-gradient-to-br from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white font-semibold rounded-xl h-16 md:h-18 text-2xl transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">+</button>
+                
+                <!-- Row 5 -->
+                <button onclick="calculator.appendNumber('0')" class="btn col-span-2 bg-gradient-to-br from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-white font-semibold rounded-xl h-16 md:h-18 text-2xl transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">0</button>
+                <button onclick="calculator.appendNumber('.')" class="btn bg-gradient-to-br from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-white font-semibold rounded-xl h-16 md:h-18 text-2xl transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">.</button>
+                <button onclick="calculator.compute()" class="btn bg-gradient-to-br from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white font-semibold rounded-xl h-16 md:h-18 text-2xl transition-all duration-150 active:scale-95 shadow-lg hover:shadow-xl">=</button>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="text-center mt-6">
+            <p class="text-gray-400 text-sm">Anurag Prasad Chaurasia</p>
+        </div>
+    </div>
+
+    <script>
+        class Calculator {
+            constructor(previousOperandElement, currentOperandElement) {
+                this.previousOperandElement = previousOperandElement;
+                this.currentOperandElement = currentOperandElement;
+                this.clear();
+            }
+
+            clear() {
+                this.currentOperand = '0';
+                this.previousOperand = '';
+                this.operation = undefined;
+                this.updateDisplay();
+            }
+
+            delete() {
+                if (this.currentOperand === '0') return;
+                if (this.currentOperand.length === 1) {
+                    this.currentOperand = '0';
+                } else {
+                    this.currentOperand = this.currentOperand.slice(0, -1);
+                }
+                this.updateDisplay();
+            }
+
+            appendNumber(number) {
+                if (number === '.' && this.currentOperand.includes('.')) return;
+                if (this.currentOperand === '0' && number !== '.') {
+                    this.currentOperand = number;
+                } else {
+                    this.currentOperand += number;
+                }
+                this.updateDisplay();
+            }
+
+            chooseOperation(operation) {
+                if (this.currentOperand === '') return;
+                if (this.previousOperand !== '') {
+                    this.compute();
+                }
+                this.operation = operation;
+                this.previousOperand = this.currentOperand + ' ' + operation;
+                this.currentOperand = '0';
+                this.updateDisplay();
+            }
+
+            compute() {
+                let computation;
+                const prev = parseFloat(this.previousOperand);
+                const current = parseFloat(this.currentOperand);
+                
+                if (isNaN(prev) || isNaN(current)) return;
+                
+                switch (this.operation) {
+                    case '+':
+                        computation = prev + current;
+                        break;
+                    case '-':
+                        computation = prev - current;
+                        break;
+                    case '×':
+                        computation = prev * current;
+                        break;
+                    case '÷':
+                        if (current === 0) {
+                            this.currentOperand = 'Error';
+                            this.previousOperand = '';
+                            this.operation = undefined;
+                            this.updateDisplay();
+                            setTimeout(() => this.clear(), 1500);
+                            return;
+                        }
+                        computation = prev / current;
+                        break;
+                    case '%':
+                        computation = prev % current;
+                        break;
+                    default:
+                        return;
+                }
+                
+                // Round to avoid floating point errors
+                computation = Math.round(computation * 100000000) / 100000000;
+                
+                this.currentOperand = computation.toString();
+                this.operation = undefined;
+                this.previousOperand = '';
+                this.updateDisplay();
+            }
+
+            updateDisplay() {
+                this.currentOperandElement.textContent = this.currentOperand;
+                this.previousOperandElement.textContent = this.previousOperand;
+            }
+        }
+
+        // Initialize calculator
+        const previousOperandElement = document.getElementById('previousOperand');
+        const currentOperandElement = document.getElementById('currentOperand');
+        const calculator = new Calculator(previousOperandElement, currentOperandElement);
+
+        // Keyboard support
+        document.addEventListener('keydown', (e) => {
+            if (e.key >= '0' && e.key <= '9') calculator.appendNumber(e.key);
+            if (e.key === '.') calculator.appendNumber('.');
+            if (e.key === '+' || e.key === '-') calculator.chooseOperation(e.key);
+            if (e.key === '*') calculator.chooseOperation('×');
+            if (e.key === '/') {
+                e.preventDefault();
+                calculator.chooseOperation('÷');
+            }
+            if (e.key === '%') calculator.chooseOperation('%');
+            if (e.key === 'Enter' || e.key === '=') {
+                e.preventDefault();
+                calculator.compute();
+            }
+            if (e.key === 'Backspace') calculator.delete();
+            if (e.key === 'Escape') calculator.clear();
+        });
+
+        // Add visual feedback on button click
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', function() {
+                this.classList.add('btn-press');
+                setTimeout(() => this.classList.remove('btn-press'), 200);
+            });
+        });
+    </script>
+</body>
+</html>
